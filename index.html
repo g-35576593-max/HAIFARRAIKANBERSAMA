@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta name="description" content="Galeri digital perkahwinan Haiqal dan Farhanah. Kongsikan gambar dan ucapan anda.">
+  <title>Haiqal & Farhanah — Galeri Kenangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame" aria-hidden="true"></div>
+  <main class="site-shell">
+    <header class="hero">
+      <p class="eyebrow">THE WEDDING CELEBRATION</p>
+      <div class="monogram" aria-hidden="true">H <span>&</span> F</div>
+      <h1>Haiqal <i>&</i> Farhanah</h1>
+      <div class="fine-rule"><span>✦</span></div>
+      <p class="hero-copy">Sebuah hari, seribu kenangan.<br>Kongsikan detik indah anda bersama kami.</p>
+      <p class="hero-note">WITH LOVE & GRATITUDE</p>
+    </header>
+
+    <section id="guest" class="content-section">
+      <div class="section-heading">
+        <p class="eyebrow">GUESTBOOK DIGITAL</p>
+        <h2>Abadikan Kenangan</h2>
+        <p>Hantarkan gambar dan titipkan ucapan buat pasangan pengantin.</p>
+      </div>
+
+      <section class="panel" id="formCard">
+        <div class="upload-mark" aria-hidden="true">＋</div>
+        <p class="panel-title">Kongsikan momen anda</p>
+        <p class="muted">Pilih gambar daripada galeri atau ambil gambar secara terus.</p>
+        <div class="button-stack">
+          <button class="button button-primary" id="camBtn" type="button">Ambil gambar</button>
+          <button class="button button-outline" id="galBtn" type="button">Pilih daripada galeri</button>
+        </div>
+        <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+        <input type="file" id="galIn" accept="image/*" hidden>
+        <div class="progress-track" id="bar" hidden><span></span></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Gambar dan ucapan anda akan dikongsi dalam simpanan digital pemilik majlis.</p>
+      </section>
+
+      <section class="panel success-panel" id="thanks" hidden>
+        <div class="success-symbol">✓</div>
+        <p class="eyebrow">TERIMA KASIH</p>
+        <h2>Kenangan anda telah diterima.</h2>
+        <p>Terima kasih kerana menjadi sebahagian daripada hari istimewa kami.</p>
+        <button class="button button-primary" id="again" type="button">Hantar kenangan lain</button>
+      </section>
+    </section>
+
+    <section id="owner" class="content-section" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">PRIVATE COLLECTION</p>
+        <h2>Galeri Pemilik</h2>
+        <p>Semua gambar dan ucapan yang dihantar oleh tetamu.</p>
+      </div>
+      <section class="panel owner-toolbar">
+        <p class="panel-title" id="ocount">0 kiriman diterima</p>
+        <div class="toolbar-actions">
+          <button class="button button-primary" id="dlAll" type="button">Muat turun semua (ZIP)</button>
+          <button class="button button-outline" id="dlWish" type="button">Muat turun ucapan (.txt)</button>
+          <button class="button button-quiet" id="logout" type="button">Log keluar</button>
+        </div>
+        <p class="status" id="ostatus" role="status" aria-live="polite"></p>
+      </section>
+      <div class="gallery-grid" id="ogrid"></div>
+      <p class="empty-state" id="oempty">Belum ada kiriman daripada tetamu.</p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="fine-rule"><span>✦</span></div>
+      <p>MADE WITH LOVE</p>
+      <p class="footer-names">Haiqal & Farhanah</p>
+      <a href="#pemilik" id="ownerLink">Akses pemilik majlis</a>
+    </footer>
+  </main>
+
+  <div class="modal" id="prev" role="dialog" aria-modal="true" aria-label="Pratonton kiriman">
+    <div class="dialog">
+      <button class="close-button" id="prevNo" type="button" aria-label="Tutup">×</button>
+      <p class="eyebrow">YOUR MOMENT</p>
+      <h2 class="dialog-title">Titipkan ucapan</h2>
+      <img id="prevImg" class="preview-image" alt="Pratonton gambar">
+      <label class="field-label" for="gname">Nama anda</label>
+      <input type="text" id="gname" maxlength="40" placeholder="Masukkan nama" autocomplete="name">
+      <label class="field-label" for="wish">Ucapan untuk pengantin</label>
+      <textarea id="wish" maxlength="200" rows="3" placeholder="Semoga bahagia hingga ke akhir hayat..."></textarea>
+      <div class="dialog-actions">
+        <button class="button button-outline" id="cancelPreview" type="button">Kembali</button>
+        <button class="button button-primary" id="prevOk" type="button">Hantar kenangan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="login" role="dialog" aria-modal="true" aria-label="Log masuk pemilik">
+    <div class="dialog dialog-compact">
+      <button class="close-button" id="loginNo" type="button" aria-label="Tutup">×</button>
+      <p class="eyebrow">RESTRICTED ACCESS</p>
+      <h2 class="dialog-title">Pemilik Majlis</h2>
+      <p class="muted">Log masuk menggunakan akaun pemilik yang didaftarkan di Firebase.</p>
+      <label class="field-label" for="pw">Kata laluan</label>
+      <input type="password" id="pw" placeholder="Kata laluan" autocomplete="current-password">
+      <p class="status error" id="lerr" role="alert"></p>
+      <button class="button button-primary full-button" id="loginOk" type="button">Log masuk</button>
+    </div>
+  </div>
+
+  <div class="modal" id="view" role="dialog" aria-modal="true" aria-label="Butiran kiriman">
+    <div class="dialog">
+      <button class="close-button" id="viewNo" type="button" aria-label="Tutup">×</button>
+      <img id="viewImg" class="preview-image" alt="Gambar tetamu">
+      <p class="eyebrow">A MESSAGE TO REMEMBER</p>
+      <h2 class="dialog-title" id="vName"></h2>
+      <p class="view-time" id="vTime"></p>
+      <p class="view-caption" id="vCap"></p>
+      <div class="dialog-actions">
+        <button class="button button-outline" id="dl" type="button">Simpan gambar</button>
+        <button class="button button-danger" id="del" type="button">Padam</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == "GANTIKAN_DENGAN_UID_PEMILIK";
+    }
+
+    match /photos/{photoId} {
+      // Tetamu boleh menghantar rekod dengan medan dan saiz yang ditetapkan.
+      allow create: if request.resource.data.keys().hasAll(['name', 'cap', 'ts', 'thumb', 'path'])
+        && request.resource.data.keys().hasOnly(['name', 'cap', 'ts', 'thumb', 'path'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.cap is string
+        && request.resource.data.cap.size() <= 200
+        && request.resource.data.ts is int
+        && request.resource.data.thumb is string
+        && request.resource.data.thumb.size() < 200000
+        && request.resource.data.path is string
+        && request.resource.data.path.matches('photos/[A-Za-z0-9-]+\\.jpg');
+
+      // Hanya UID pemilik boleh membaca, mengubah atau memadam rekod.
+      allow read, update, delete: if isOwner();
+    }
+  }
+}
